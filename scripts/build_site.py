@@ -27,7 +27,7 @@ document.addEventListener('click', function (event) {
   const link = event.target.closest('a[href]');
   if (!link || link.hostname !== 'alvaro-menezes.com' || !link.pathname.startsWith('/apps/')) return;
   gtag('event', 'select_content', {
-    send_to: 'G-BWWQWZ7VW7', content_type: 'radiology_app',
+    send_to: 'G-BWWQWZ7VW7', content_type: 'radiology_app', page_language: document.documentElement.lang,
     content_id: link.pathname.split('/')[2].split('.')[0]
   });
 });
@@ -39,7 +39,7 @@ document.addEventListener('click', function (event) {
 GTAG_INLINE_HASH = b64encode(sha256(re.search(r'<script>(.*?)</script>', HEAD_INTEGRATIONS, re.S).group(1).encode()).digest()).decode()
 GOOGLE_ADS_HOSTS = 'https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google'
 PAGES = {
-    'home': ('', '', 'RadApps — Aplicativos e calculadoras para Radiologia', 'RadApps — Radiology Apps and Medical Calculators'),
+    'home': ('', '', 'Calculadoras de radiologia – O-RADS, TI-RADS e HepFe | RadApps', 'RadApps — Radiology Apps and Medical Calculators'),
     'terms': ('termos/', 'terms/', 'Termos de uso', 'Terms of use'),
     'privacy': ('privacidade/', 'privacy/', 'Política de privacidade', 'Privacy policy'),
     'cookies': ('cookies/', 'cookies/', 'Cookies e preferências', 'Cookies and preferences'),
@@ -102,6 +102,31 @@ LEGAL_DESCRIPTIONS = {
     'medical': ('Aviso médico da RadApps: público profissional, limites das calculadoras, revisão dos resultados e uso responsável das ferramentas.', 'RadApps medical disclaimer: professional audience, calculator limitations, result review and responsible use of the tools.'),
     'accessibility': ('Acessibilidade na RadApps: navegação por teclado, leitura, contraste, preferências visuais e canal para comunicar dificuldades.', 'Accessibility at RadApps: keyboard navigation, readability, contrast, display preferences and how to report access difficulties.'),
 }
+LEGAL_PAGES = tuple(PAGES)
+PAGE_MODIFIED['home'] = '2026-12-23'
+for slug, name, pt, en in APPS:
+    PAGES[slug] = (f'apps/{slug}/', f'apps/{slug}/', *APP_GUIDES[slug][:2])
+    PAGE_MODIFIED[slug] = '2026-12-23'
+
+
+def app_page(slug, lang):
+    _, name, pt, en = next(app for app in APPS if app[0] == slug)
+    t = lambda a,b: b if lang else a
+    description = t(pt,en)
+    related = ''.join(f'<a href="{url(key,lang)}">{escape(label)}</a>'
+                      for key,label,*_ in APPS if key != slug)
+    content = f'''<header class="legal-hero"><div class="container">
+    <a href="{url('home',lang)}#aplicativos">← {t('Todos os aplicativos','All apps')}</a>
+    <h1>{escape(title(slug,lang))}</h1>
+    <a class="btn" href="{app_url(slug)}" target="_blank" rel="noopener noreferrer">{t('Abrir','Open')} {escape(name)} ↗</a>
+    </div></header><div class="container legal-layout">
+    <nav class="legal-nav" aria-label="{t('Outros aplicativos','Other apps')}">{related}</nav>
+    <article class="prose"><h2>{escape(name)}</h2><p>{escape(APP_GUIDES[slug][lang+2])}</p>
+    <p>{t('A ferramenta abre em uma nova aba em alvaro-menezes.com. Confira os resultados antes de usá-los no laudo.', 'The app opens in a new tab on alvaro-menezes.com. Verify results before using them in a report.')}</p>
+    <a href="{url('medical',lang)}">{title('medical',lang)}</a></article></div>'''
+    return shell(slug, lang, content, description)
+
+
 def asset(path):
     return '/assets/' + path + '?v=' + sha256((ROOT/'assets'/path).read_bytes()).hexdigest()[:12]
 def app_url(slug):
@@ -132,7 +157,7 @@ def shell(page, lang, content, description=None, not_found=False, faqs=None):
     description = description or t('Aplicativos e calculadoras para radiologia: Puberty Calc, TI-RADS, O-RADS, GFR, HepFe e N-Lung. Conheça a RadApps, iniciativa do radiologista Dr. Álvaro Menezes.','Radiology apps and medical calculators: Puberty Calc, TI-RADS, O-RADS, GFR, HepFe and N-Lung. Discover RadApps, created by radiologist Dr. Álvaro Menezes.')
     links = [('sobre',t('Sobre','About')),('aplicativos',t('Aplicativos','Apps')),('plataformas',t('Plataformas','Platforms')),('duvidas',t('Dúvidas','FAQ')),('contato',t('Contato','Contact'))]
     nav = ''.join(f'<li><a {"class=nav-contact" if key=="contato" else ""} href="{home}#{key}">{label}</a></li>' for key,label in links)
-    legal_links = ''.join(f'<a href="{url(key,lang)}">{title(key,lang)}</a>' for key in PAGES if key != 'home')
+    legal_links = ''.join(f'<a href="{url(key,lang)}">{title(key,lang)}</a>' for key in LEGAL_PAGES if key != 'home')
     page_url = DOMAIN + ('/404.html' if not_found else url(page,lang))
     alternates = '' if not_found else ''.join(
         f'<link rel="alternate" hreflang="{code}" href="{DOMAIN}{url(page,language)}">'
@@ -199,7 +224,7 @@ def homepage(lang):
     t = lambda pt,en: en if lang else pt
     apps = ''.join(f'''<a class="app-tile" href="{app_url(slug)}" target="_blank" rel="noopener noreferrer"><span class="app-icon"><img src="{asset('apps/demenciarm-icon.png' if slug == 'demenciarm' else f'apps/{slug}-icon.jpg')}" alt="{escape(name)}" width="88" height="88" loading="lazy"></span><span class="app-name">{escape(name)}</span><span class="app-desc">{escape(en if lang else pt)}</span></a>''' for slug,name,pt,en in APPS)
     guides = ''.join(
-        f'<article class="app-guide"><h3>{escape(APP_GUIDES[slug][lang])}</h3>'
+        f'<article class="app-guide"><h3><a href="{url(slug,lang)}">{escape(APP_GUIDES[slug][lang])}</a></h3>'
         f'<p>{escape(APP_GUIDES[slug][lang+2])}</p>'
         f'<a class="text-link" href="{app_url(slug)}" target="_blank" rel="noopener noreferrer">'
         f'{t("Abrir", "Open")} {escape(name)} <span aria-hidden="true">↗</span></a></article>'
@@ -225,7 +250,7 @@ def homepage(lang):
     ]
     faq_html = ''.join(f'<details class="faq-item"><summary>{q}</summary><p>{a}</p></details>' for q,a in faqs)
     content = f'''
-<section class="hero" id="inicio"><div class="container hero-inner"><div class="hero-copy"><p class="eyebrow">{t('Desenvolvimento de aplicativos médicos','Medical application development')}</p><h1>{t('Aplicativos e<br>calculadoras.','Radiology apps<br>and calculators.')}<span><em>{t('Para a radiologia.','Built for daily practice.')}</em></span></h1><p>{t('TI-RADS para tireoide, O-RADS para lesões anexiais, GFR para função renal, HepFe para ferro hepático e N-Lung para nódulos pulmonares. Ferramentas web desenvolvidas pelo radiologista Dr. Álvaro Menezes.','TI-RADS for thyroid nodules, O-RADS for adnexal lesions, GFR for kidney function, HepFe for liver iron and N-Lung for pulmonary nodules. Web tools developed by radiologist Dr. Álvaro Menezes.')}</p><div class="hero-actions"><a class="btn" href="#aplicativos">{t('Conheça os aplicativos','Explore the apps')} <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="#sobre">{t('Sobre a RadApps','About RadApps')} <span aria-hidden="true">↓</span></a></div></div><figure class="hero-art"><img src="/assets/brand/radapps-logo.jpg" alt="RadApps — Apps for radiologists. Built for precision." width="1408" height="1408" fetchpriority="high"><figcaption>{t('Da experiência médica à tecnologia','From medical experience to technology')}</figcaption></figure></div></section>
+<section class="hero" id="inicio"><div class="container hero-inner"><div class="hero-copy"><p class="eyebrow">{t('Desenvolvimento de aplicativos médicos','Medical application development')}</p><h1>{t('Calculadoras de<br>radiologia.','Radiology apps<br>and calculators.')}<span><em>{t('O-RADS, TI-RADS e HepFe.','Built for daily practice.')}</em></span></h1><p>{t('TI-RADS para tireoide, O-RADS para lesões anexiais, GFR para função renal, HepFe para ferro hepático e N-Lung para nódulos pulmonares. Ferramentas web desenvolvidas pelo radiologista Dr. Álvaro Menezes.','TI-RADS for thyroid nodules, O-RADS for adnexal lesions, GFR for kidney function, HepFe for liver iron and N-Lung for pulmonary nodules. Web tools developed by radiologist Dr. Álvaro Menezes.')}</p><div class="hero-actions"><a class="btn" href="#aplicativos">{t('Conheça os aplicativos','Explore the apps')} <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="#sobre">{t('Sobre a RadApps','About RadApps')} <span aria-hidden="true">↓</span></a></div></div><figure class="hero-art"><img src="/assets/brand/radapps-logo.jpg" alt="RadApps — Apps for radiologists. Built for precision." width="1408" height="1408" fetchpriority="high"><figcaption>{t('Da experiência médica à tecnologia','From medical experience to technology')}</figcaption></figure></div></section>
 <div class="platform-strip"><div class="container"><span class="platform-label">{t('Um ecossistema. Diferentes possibilidades.','One ecosystem. Different possibilities.')}</span><div class="platform-names"><span>{svg('phone')} iOS</span><span>{svg('android')} Android</span><span>{svg('web')} Web</span></div></div></div>
 <section class="section section-alt" id="aplicativos"><div class="container"><div class="section-header"><p class="eyebrow">{t('Ferramentas','Tools')}</p><h2>{t('Calculadoras para a prática radiológica','Calculators for radiology practice')}</h2><p class="section-sub">{t('Calculadoras e ferramentas rápidas do dia a dia do laudo, rodando direto no navegador — sem precisar instalar nada.','Small calculators and tools for daily reporting, running right in the browser — no install required.')}</p></div><div class="apps-panel"><div class="apps-grid">{apps}</div></div><p class="app-note">{t('Os aplicativos abrem em alvaro-menezes.com, em uma nova aba.','Apps open on alvaro-menezes.com in a new tab.')} <a href="{url('medical',lang)}">{t('Orientações de uso','Usage guidance')} ↗</a></p><div class="app-guides">{guides}</div></div></section>
 <section class="section" id="sobre"><div class="container"><div class="split-heading"><div><p class="eyebrow">{t('Sobre a RadApps','About RadApps')}</p><h2>{t('Conhecimento médico.<br><em>Experiência digital.</em>','Medical knowledge.<br><em>Digital experience.</em>')}</h2></div><p>{t('A RadApps nasce do encontro entre radiologia e desenvolvimento de software. Nosso propósito é transformar necessidades da prática em ferramentas claras, acessíveis e úteis.','RadApps brings together radiology and software development. Our purpose is to translate practical needs into clear, accessible and useful tools.')}</p></div><div class="about-grid"><figure class="banner-image"><img src="/assets/brand/radapps-banner.jpg" alt="RadApps — Apps for radiologists. Built for precision. iOS & Android. radapps.app" width="1792" height="1008" loading="lazy"></figure><div class="about-copy"><h3>{t('Criada por um radiologista.','Created by a radiologist.')}</h3><p>{t('Uma iniciativa do <strong>Dr. Álvaro Menezes</strong>, médico radiologista, Membro Titular do Colégio Brasileiro de Radiologia, com atuação em Radiologia Geral e Musculoesquelética.','An initiative by <strong>Dr. Álvaro Menezes</strong>, a radiologist and full member of the Brazilian College of Radiology, practising general and musculoskeletal radiology.')}</p><p>{t('Desenvolvimento independente, a partir de Fortaleza, Brasil, com uma linguagem visual e experiências pensadas para profissionais em diferentes lugares.','Independent development based in Fortaleza, Brazil, with a visual language and experiences designed for professionals across borders.')}</p><a class="text-link" href="https://alvaro-menezes.com/" target="_blank" rel="noopener noreferrer">{t('Conheça o fundador','Meet the founder')} <span aria-hidden="true">↗</span></a></div></div><div class="pillars">{pillars_html}</div></div></section>
@@ -303,7 +328,7 @@ def legal_content(page,lang):
 
 def legal_page(page,lang):
     t = lambda pt,en: en if lang else pt
-    nav = ''.join(f'<a href="{url(key,lang)}" {"aria-current=page" if key==page else ""}>{title(key,lang)}</a>' for key in PAGES if key != 'home')
+    nav = ''.join(f'<a href="{url(key,lang)}" {"aria-current=page" if key==page else ""}>{title(key,lang)}</a>' for key in LEGAL_PAGES if key != 'home')
     content = f'''<header class="legal-hero"><div class="container"><p class="eyebrow">{t('Transparência e responsabilidade','Transparency and responsibility')}</p><h1>{title(page,lang)}</h1><p>{t(*LEGAL_UPDATED.get(page, LEGAL_UPDATED_DEFAULT))} · radapps.app</p></div></header><div class="container legal-layout"><nav class="legal-nav" aria-label="{t('Páginas legais','Legal pages')}">{nav}<a href="{url('home',lang)}">← {t('Voltar para a RadApps','Back to RadApps')}</a></nav><article class="prose">{legal_content(page,lang)}</article></div>'''
     return shell(page,lang,content,LEGAL_DESCRIPTIONS[page][lang])
 
@@ -312,7 +337,7 @@ def main():
         for page in PAGES:
             path = ROOT / url(page,lang).lstrip('/') / 'index.html'
             path.parent.mkdir(parents=True,exist_ok=True)
-            path.write_text(homepage(lang) if page=='home' else legal_page(page,lang))
+            path.write_text(homepage(lang) if page=='home' else legal_page(page,lang) if page in LEGAL_PAGES else app_page(page,lang))
     missing = '<section class="container not-found"><p class="eyebrow">404</p><h1>Página não encontrada.<br><em>Page not found.</em></h1><p>O endereço pode ter mudado. / The address may have changed.</p><a class="btn" href="/">Voltar à RadApps / Back to RadApps ↗</a></section>'
     (ROOT/'404.html').write_text(shell('home',0,missing,not_found=True))
     locations = [DOMAIN + url(page,lang) for page in PAGES for lang in (0,1)]
