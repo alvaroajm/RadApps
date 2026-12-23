@@ -4,7 +4,7 @@ Site institucional bilíngue de aplicativos para Radiologia.
 
 - Produção: https://radapps.app
 - Repositório: https://github.com/alvaroajm/RadApps
-- Hospedagem: GitHub Pages, branch `main`, raiz; domínio, DNS e proxy de segurança na Cloudflare.
+- Hospedagem: GitHub Pages, branch `main`, raiz; DNS na Cloudflare, sem proxy.
 - Referência visual: https://alvaro-menezes.com — fonte conferida no commit `437f07b5947f628b07af61ae7f11d0812a357688` em 17/09/2026.
 
 ## Desenvolvimento
@@ -33,7 +33,11 @@ Confirme o remoto `alvaroajm/RadApps`, `CNAME=radapps.app` e a zona `radapps.app
 
 ## Segurança e busca
 
-Configuração aplicada e verificada em 17/09/2026:
+Desde 23/12/2026, os registros CNAME de `radapps.app` e `www.radapps.app` apontam para `alvaroajm.github.io` em modo **Somente DNS**. O GitHub Pages termina a conexão HTTPS e gerencia o certificado dos dois nomes. A validação anterior falhou com o proxy ativo e o certificado expirou.
+
+Para verificar a publicação, confira os dois nomes em Settings → Pages, a validade do certificado e os redirecionamentos de HTTP para HTTPS. As regras do proxy da Cloudflare para cache, proteção, cabeçalhos e injeção automática de Web Analytics descritas abaixo não se aplicam com DNS direto.
+
+### Histórico da configuração com proxy em 17/09/2026
 
 - `radapps.app` e `www.radapps.app`: CNAME com proxy para `alvaroajm.github.io`.
 - Cloudflare SSL Full (strict), redirecionamento HTTP → HTTPS, TLS mínimo 1.2 e TLS 1.3 ativo. Certificados universais ativos; HTTPS também exigido no GitHub Pages.
@@ -55,7 +59,7 @@ Revisão de busca em 18/09/2026: a inspeção individual no Search Console confi
 
 A homepage descreve a finalidade dos aplicativos em português e inglês, com links para suas páginas originais. As páginas institucionais têm metadescrições específicas e `BreadcrumbList`. A página 404 permanece `noindex` e não declara traduções da homepage. Atualize `PAGE_MODIFIED` no gerador quando o conteúdo da página correspondente mudar; não atualize datas apenas por executar o build.
 
-O cache da Cloudflare permite HTML das 12 páginas públicas sem parâmetros, cookies ou Authorization, respeitando o prazo da origem (600 segundos). CSS e JavaScript com `?v=` têm cache de um mês: manter os hashes atualizados é obrigatório. Após publicação, confira também as URLs sem parâmetros; um `?deploy=` verifica a origem, mas não comprova que o HTML comum saiu do cache.
+Com o proxy ativo, a regra de cache da Cloudflare permite HTML das 12 páginas públicas sem parâmetros, cookies ou Authorization, respeitando o prazo da origem (600 segundos). CSS e JavaScript com `?v=` têm cache de um mês: manter os hashes atualizados é obrigatório. Após publicação, confira também as URLs sem parâmetros; um `?deploy=` verifica a origem, mas não comprova que o HTML comum saiu do cache.
 
 ## Documentos institucionais
 
