@@ -75,3 +75,7 @@ Referências consultadas em 17/09/2026:
 - [GitHub Pages — Domínio personalizado](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 
 DemênciaRM 0.4.1 foi incluído no catálogo PT/EN em 1º/10/2026; o aplicativo continua hospedado em https://alvaro-menezes.com/apps/demenciarm/.
+
+## Avaliações de facilidade de uso
+
+O visitante escolhe de 1 a 5, confirma o uso e decide se envia o rascunho no próprio aplicativo de e-mail. Não há gravação da nota no site. O uso é autodeclarado. Na caixa de contato, conferir app e nota, considerar apenas a resposta mais recente por remetente e aplicativo e excluir spam e dados de pacientes. Aplicar a mesma regra a todas as notas. Manter o retorno privado. Não publicar comentários, estrelas nem dados pessoais.

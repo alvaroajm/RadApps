@@ -46,3 +46,25 @@
     document.getElementById('reset-status').textContent = en ? 'Preference cleared. The theme now follows your device.' : 'Preferência removida. O tema agora acompanha seu dispositivo.';
   });
 })();
+
+(() => {
+  const review = document.querySelector('#review');
+  if (!review) return;
+  const button = review.querySelector('button');
+  const confirmed = review.querySelector('input[type=checkbox]');
+  const selected = () => review.querySelector('input[name=score]:checked');
+  const en = document.documentElement.lang === 'en';
+  const update = () => { button.disabled = !confirmed.checked || !selected(); };
+  review.addEventListener('change', update);
+  button.addEventListener('click', () => {
+    if (!confirmed.checked || !selected()) return;
+    const subject = 'RadApps · ' + review.dataset.name;
+    const score = selected().value + '/5';
+    const body = en
+      ? 'I used ' + review.dataset.name + '. Ease of use: ' + score + '\r\nOptional feedback (no patient data): '
+      : 'Usei ' + review.dataset.name + '. Facilidade de uso: ' + score + '\r\nComentário opcional (sem dados de pacientes): ';
+    location.href = 'mailto:' + review.dataset.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+  update();
+  review.hidden = false;
+})();

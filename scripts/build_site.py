@@ -59,15 +59,15 @@ APPS = [
 ]
 APP_GUIDES = {
     'aspects': (
-        'ASPECTS: avaliação regional do AVC isquêmico', 'ASPECTS: regional ischemic stroke assessment',
+        'ASPECTS: avaliação regional do AVC isquêmico', 'ASPECTS calculator for stroke CT and diffusion MRI',
         'Reúne ASPECTS na TC sem contraste, DWI-ASPECTS e pc-ASPECTS em módulos separados. O atlas interativo de TC, T1 e DWI acompanha a classificação manual das regiões e mostra os pontos descontados. Inclui exemplos didáticos, estados indeterminados, referências e texto para RIS/PACS em português e inglês, com uso móvel e offline. Os contornos são didáticos; o escore não determina isoladamente elegibilidade terapêutica.',
         'Includes noncontrast CT ASPECTS, DWI-ASPECTS and pc-ASPECTS in separate modules. An interactive CT, T1 and DWI atlas accompanies manual regional assessment and shows deducted points. Includes teaching examples, indeterminate findings, references and Portuguese/English RIS/PACS text, with mobile and offline use. Outlines are educational; the score alone does not determine treatment eligibility.'),
     'demenciarm': (
-        'DemênciaRM: avaliação estruturada de RM e TC encefálicas', 'DemênciaRM: structured brain MRI and CT assessment',
+        'DemênciaRM: avaliação estruturada de RM e TC encefálicas', 'DemênciaRM: MTA, Fazekas and brain atrophy scales',
         'Reúne MTA, Fazekas, GCA, Koedam, ARWMC, van Swieten e outros marcadores em uma avaliação estruturada. Inclui exemplos de RM publicados e licenciados, esquemas identificados, critérios por modalidade e laudo editável em português e inglês. Os dados do exame permanecem apenas na sessão aberta; as escalas quantificam achados e não definem isoladamente a etiologia ou o estágio clínico da demência.',
         'Combines MTA, Fazekas, GCA, Koedam, ARWMC, van Swieten and other markers in a structured assessment. Includes published and licensed MRI examples, labelled diagrams, modality-specific criteria and an editable report in Portuguese and English. Examination data remain only in the open session; the scales quantify findings and do not independently define dementia etiology or clinical stage.'),
     'periprocedimento': (
-        'HemoRad: avaliação hemorrágica periprocedimento', 'HemoRad: periprocedural bleeding assessment',
+        'HemoRad: avaliação hemorrágica periprocedimento', 'HemoRad: bleeding risk in interventional radiology',
         'Organiza procedimento, órgão-alvo, história hemorrágica, medicamentos e exames em um roteiro de avaliação para radiologia intervencionista. Apresenta a categoria basal do procedimento, pendências e conduta sugerida, com fontes e complementos opcionais. Protótipo para revisão profissional, sem validação assistencial: não estima probabilidade individual de sangramento nem constitui liberação do procedimento.',
         'Organises the procedure, target organ, bleeding history, medications and laboratory results into an assessment pathway for interventional radiology. Shows baseline procedural risk, missing information and suggested action, with sources and optional complements. Prototype for professional review, without clinical validation: it does not estimate an individual bleeding probability or clear the procedure.'),
     'puberty': (
@@ -75,23 +75,23 @@ APP_GUIDES = {
         'Integra idade, história de menarca e medidas da pelve feminina por via transabdominal. Calcula volumes e relação fundo/colo, apresenta uma estimativa descritiva do padrão puberal e gera uma minuta de laudo com conclusão. Os critérios e limites são explicitados; a ferramenta não confirma puberdade precoce nem atribui estágio de Tanner.',
         'Combines age, menarche history and transabdominal female pelvic measurements. Calculates volumes and the fundus-to-cervix ratio, offers a descriptive estimate of pubertal morphology and generates a draft report with a conclusion. Criteria and limitations are explicit; the tool does not diagnose precocious puberty or assign a Tanner stage. The interface and report are available in Portuguese and English.'),
     'gfr': (
-        'GFR: cálculo da função renal', 'GFR: kidney function calculator',
+        'GFR: cálculo da função renal', 'eGFR calculator: CKD-EPI, CKiD U25 and Schwartz',
         'Estima a taxa de filtração glomerular a partir da creatinina e dos dados exigidos pela equação. Reúne CKD-EPI 2021, CKiD U25 e Schwartz, com escolha do método conforme a faixa etária. As referências e limitações de cada estimativa estão disponíveis no aplicativo.',
         'Estimates glomerular filtration rate from creatinine and the inputs required by each equation. Includes CKD-EPI 2021, CKiD U25 and Schwartz, with method selection according to age. References and limitations for each estimate are available in the app.'),
     'tirads': (
-        'TI-RADS: nódulos da tireoide', 'TI-RADS: thyroid nodules',
+        'TI-RADS: nódulos da tireoide', 'ACR TI-RADS calculator for thyroid ultrasound',
         'Organiza os achados dos nódulos tireoidianos na ultrassonografia segundo o ACR TI-RADS. Permite revisar pontuação, categoria e orientações relacionadas às medidas e ao contexto informado, além de preparar uma descrição para revisão profissional.',
         'Organises thyroid nodule ultrasound findings using ACR TI-RADS. Review the score, category and guidance related to the measurements and context entered, and prepare a description for professional review.'),
     'hepfe': (
-        'HepFe: ferro hepático por ressonância', 'HepFe: liver iron by MRI',
+        'HepFe: ferro hepático por ressonância', 'HepFe: MRI liver iron calculator using T2* and R2*',
         'Analisa o decaimento do sinal em medidas de ressonância magnética para estimar ferro hepático. Oferece ajuste da curva, escolha de calibração e exportação de gráfico e texto para revisão. A interpretação depende da aquisição, do modelo utilizado e de suas limitações.',
         'Analyses signal decay in MRI measurements to estimate liver iron. Provides curve fitting, calibration selection and export of a plot and text for review. Interpretation depends on the acquisition, the chosen model and its limitations.'),
     'orads': (
-        'O-RADS: lesões ovarianas e anexiais', 'O-RADS: ovarian and adnexal lesions',
+        'O-RADS: lesões ovarianas e anexiais', 'ACR O-RADS calculator for ultrasound and MRI',
         'Auxilia a organizar os descritores de uma lesão anexial em ultrassonografia ou ressonância magnética segundo o ACR O-RADS. O aplicativo apresenta categoria, referências e texto de laudo para revisão, respeitando a modalidade e o contexto de aplicação.',
         'Helps organise descriptors for an adnexal lesion on ultrasound or MRI using ACR O-RADS. The app presents the category, references and draft report text for review, with attention to the imaging modality and applicable clinical context.'),
     'nlung': (
-        'N-Lung: nódulos pulmonares na tomografia', 'N-Lung: pulmonary nodules on CT',
+        'N-Lung: nódulos pulmonares na tomografia', 'N-Lung: Fleischner and Lung-RADS nodule calculator',
         'Separa a avaliação de nódulos incidentais pelas recomendações Fleischner da avaliação de rastreamento pelo Lung-RADS. Reúne medidas, comparação entre exames e texto de laudo para revisão. Confira os critérios de aplicabilidade antes de usar cada sistema.',
         'Separates incidental nodule assessment using Fleischner recommendations from screening assessment using Lung-RADS. Brings together measurements, examination comparison and draft report text for review. Check the eligibility criteria before using each system.'),
 }
@@ -109,10 +109,24 @@ for slug, name, pt, en in APPS:
     PAGE_MODIFIED[slug] = '2026-12-23'
 
 
+def software(slug, lang):
+    _,name,pt,en=next(app for app in APPS if app[0]==slug)
+    target=app_url(slug)
+    return {'@type':'SoftwareApplication','@id':target+'#app',
+            'name':name,'url':target,'description':en if lang else pt,
+            'applicationCategory':'MedicalApplication',
+            'applicationSubCategory':'Radiology' if lang else 'Radiologia',
+            'operatingSystem':'Web','isAccessibleForFree':True,
+            'offers':{'@type':'Offer','price':'0','priceCurrency':'BRL'},
+            'author':{'@id':'https://alvaro-menezes.com/#alvaro-menezes'},
+            'subjectOf':{'@id':DOMAIN+url(slug,lang)+'#webpage'}}
+
+
 def app_page(slug, lang):
     _, name, pt, en = next(app for app in APPS if app[0] == slug)
     t = lambda a,b: b if lang else a
-    description = t(pt,en)
+    description = APP_GUIDES[slug][lang+2].split('. ')[0].rstrip('.') + '.'
+    ratings = ''.join(f'<label><input type="radio" name="score" value="{i}"> {i}</label>' for i in range(1,6))
     related = ''.join(f'<a href="{url(key,lang)}">{escape(label)}</a>'
                       for key,label,*_ in APPS if key != slug)
     content = f'''<header class="legal-hero"><div class="container">
@@ -123,7 +137,16 @@ def app_page(slug, lang):
     <nav class="legal-nav" aria-label="{t('Outros aplicativos','Other apps')}">{related}</nav>
     <article class="prose"><h2>{escape(name)}</h2><p>{escape(APP_GUIDES[slug][lang+2])}</p>
     <p>{t('A ferramenta abre em uma nova aba em alvaro-menezes.com. Confira os resultados antes de usá-los no laudo.', 'The app opens in a new tab on alvaro-menezes.com. Verify results before using them in a report.')}</p>
-    <a href="{url('medical',lang)}">{title('medical',lang)}</a></article></div>'''
+    <a href="{url('medical',lang)}">{title('medical',lang)}</a>
+    <section class="review" id="review" data-name="{escape(name)}" data-email="{EMAIL}" hidden>
+    <h2>{t('Avalie','Rate')} {escape(name)}</h2>
+    <p>{t('Avalie a facilidade de uso. Não inclua dados de pacientes, casos clínicos ou imagens.','Rate ease of use. Do not include patient data, clinical cases or images.')}</p>
+    <fieldset><legend>{t('1 = muito difícil · 5 = muito fácil','1 = very difficult · 5 = very easy')}</legend>{ratings}</fieldset>
+    <label><input type="checkbox"> {t('Usei este aplicativo e esta é minha experiência.','I used this app and this is my own experience.')}</label>
+    <p>{t('Você poderá comentar no seu e-mail e decidir se envia. A equipe revisa as avaliações em privado.','You can add comments in your email and decide whether to send it. Reviews are checked privately by our team.')}</p>
+    <button type="button" class="btn" disabled>{t('Preparar e-mail','Prepare email')} ↗</button>
+    <p>{t('Sem leitor de e-mail? Envie o nome do app e sua nota de 1 a 5 para','No email app? Send the app name and your rating from 1 to 5 to')} {EMAIL}.</p>
+    </section></article></div>'''
     return shell(slug, lang, content, description)
 
 
@@ -164,10 +187,10 @@ def shell(page, lang, content, description=None, not_found=False, faqs=None):
         for code,language in [('pt-BR',0),('en',1),('x-default',0)])
     schema = {'@context':'https://schema.org', '@graph':[
         {'@type':'Organization', '@id':DOMAIN+'/#organization', 'name':'RadApps', 'url':DOMAIN+'/',
-         'logo':DOMAIN+'/assets/brand/radapps-logo.jpg', 'email':EMAIL,
+         'logo':DOMAIN+'/assets/brand/radapps-480.jpg', 'email':EMAIL,
          'description':t('Iniciativa independente de desenvolvimento de aplicativos para radiologia.','Independent radiology application development initiative.'),
-         'founder':{'@id':'https://alvaro-menezes.com/#person'}},
-        {'@type':'Person', '@id':'https://alvaro-menezes.com/#person', 'name':'Álvaro Menezes', 'url':'https://alvaro-menezes.com/'},
+         'founder':{'@id':'https://alvaro-menezes.com/#alvaro-menezes'}},
+        {'@type':'Person', '@id':'https://alvaro-menezes.com/#alvaro-menezes', 'name':'Álvaro Menezes', 'url':'https://alvaro-menezes.com/'},
         {'@type':'WebSite', '@id':DOMAIN+'/#website', 'name':'RadApps', 'url':DOMAIN+'/',
          'inLanguage':['pt-BR','en'], 'publisher':{'@id':DOMAIN+'/#organization'}},
         {'@type':'WebPage', '@id':page_url+'#webpage', 'url':page_url, 'name':page_title,
@@ -178,16 +201,13 @@ def shell(page, lang, content, description=None, not_found=False, faqs=None):
         schema['@graph'].append({'@type':'ItemList', '@id':page_url+'#apps',
             'name':t('Aplicativos para o Radiologista','Apps for the Radiologist'),
             'numberOfItems':len(APPS), 'itemListElement':[
-                {'@type':'ListItem', 'position':i, 'item':{
-                    '@type':'SoftwareApplication', '@id':app_url(slug)+'#software',
-                    'name':name, 'description':en if lang else pt, 'url':app_url(slug),
-                    'applicationCategory':'HealthApplication',
-                    'applicationSubCategory':t('Radiologia','Radiology'),
-                    'operatingSystem':'Web', 'isAccessibleForFree':True,
-                    'offers':{'@type':'Offer','price':'0','priceCurrency':'BRL'},
-                    'author':{'@id':'https://alvaro-menezes.com/#person'}}}
+                {'@type':'ListItem', 'position':i, 'item':software(slug,lang)}
                 for i,(slug,name,pt,en) in enumerate(APPS,1)]})
     elif not not_found:
+        if page in APP_GUIDES:
+            app=software(page,lang)
+            schema['@graph'][-1]['mainEntity']={'@id':app['@id']}
+            schema['@graph'].insert(-1,app)
         schema['@graph'][-1]['breadcrumb'] = {'@id':page_url+'#breadcrumb'}
         schema['@graph'].append({'@type':'BreadcrumbList', '@id':page_url+'#breadcrumb',
             'itemListElement':[
@@ -212,14 +232,14 @@ def shell(page, lang, content, description=None, not_found=False, faqs=None):
 {alternates}
 <meta property="og:type" content="website"><meta property="og:site_name" content="RadApps"><meta property="og:title" content="{escape(page_title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{page_url}"><meta property="og:locale" content="{'en_US' if lang else 'pt_BR'}"><meta property="og:image" content="{DOMAIN}/assets/brand/radapps-banner.jpg"><meta property="og:image:width" content="1792"><meta property="og:image:height" content="1008"><meta property="og:image:alt" content="RadApps — Apps for radiologists. Built for precision."><meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale:alternate" content="{'pt_BR' if lang else 'en_US'}"><meta name="twitter:title" content="{escape(page_title)}"><meta name="twitter:description" content="{escape(description)}"><meta name="twitter:image" content="{DOMAIN}/assets/brand/radapps-banner.jpg"><meta name="twitter:image:alt" content="RadApps — Apps for radiologists. Built for precision.">
-<link rel="icon" type="image/jpeg" href="/assets/brand/radapps-logo.jpg"><link rel="apple-touch-icon" href="/assets/brand/radapps-logo.jpg">
+<link rel="icon" type="image/jpeg" href="/assets/brand/radapps-180.jpg"><link rel="apple-touch-icon" href="/assets/brand/radapps-180.jpg">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="{asset('theme-init.js')}"></script><link rel="stylesheet" href="{asset('site.css')}">
 <script type="application/ld+json">{schema_text}</script><script src="{asset('site.js')}" defer></script>
 {HEAD_INTEGRATIONS.partition('<!-- Google AdSense -->')[0] if not_found or (page in LEGAL_PAGES and page != 'home') else HEAD_INTEGRATIONS}</head><body>
 <a class="skip-link" href="#conteudo">{t('Pular para o conteúdo','Skip to content')}</a>
 <header class="site-header"><div class="topbar"><div class="container topbar-inner"><div class="preferences"><nav class="language-switch" aria-label="Idioma / Language"><a href="{url(page,0)}" lang="pt-BR" hreflang="pt-BR" aria-label="Português" aria-current="{str(not lang).lower()}">PT</a><a href="{url(page,1)}" lang="en" hreflang="en" aria-label="English" aria-current="{str(bool(lang)).lower()}">EN</a></nav><button class="theme-toggle" type="button" aria-label="{t('Mudar tema','Change theme')}">{svg('moon')}{svg('sun')}</button></div><span class="topbar-note">{t('RADIOLOGIA, TECNOLOGIA E PRECISÃO','RADIOLOGY, TECHNOLOGY & PRECISION')}</span></div></div>
-<nav class="navbar" aria-label="{t('Navegação principal','Main navigation')}"><div class="container nav-inner"><a class="brand" href="{home}" aria-label="{t('RadApps — início','RadApps — home')}"><img src="/assets/brand/radapps-logo.jpg" width="58" height="58" alt=""><span><span class="brand-name">Rad<span>Apps</span></span><span class="brand-caption">Apps for radiologists</span></span></a><button class="menu-toggle" aria-controls="nav-links" aria-expanded="false" type="button">Menu <span aria-hidden="true">☰</span></button><ul class="nav-links" id="nav-links">{nav}</ul></div></nav></header>
+<nav class="navbar" aria-label="{t('Navegação principal','Main navigation')}"><div class="container nav-inner"><a class="brand" href="{home}" aria-label="{t('RadApps — início','RadApps — home')}"><img src="/assets/brand/radapps-180.jpg" width="58" height="58" alt=""><span><span class="brand-name">Rad<span>Apps</span></span><span class="brand-caption">Apps for radiologists</span></span></a><button class="menu-toggle" aria-controls="nav-links" aria-expanded="false" type="button">Menu <span aria-hidden="true">☰</span></button><ul class="nav-links" id="nav-links">{nav}</ul></div></nav></header>
 <main id="conteudo">{content}</main>
 <aside class="legal-ribbon"><div class="container"><p>{t('Ferramentas de referência para profissionais de saúde. Resultados devem ser conferidos com as fontes e o contexto clínico. Não substituem avaliação médica.','Reference tools for healthcare professionals. Check results against source guidance and clinical context. They do not replace medical assessment.')} <a href="{url('medical',lang)}">{t('Leia o aviso médico','Read the medical disclaimer')} ↗</a></p></div></aside>
 <footer class="footer"><div class="container"><div class="footer-main"><div><a class="footer-brand" href="{home}">RadApps<span style="display:none"></span></a><p class="footer-tagline">Apps for radiologists.<br>Built for precision.</p></div><nav class="footer-links" aria-label="{t('Informações legais','Legal information')}">{legal_links}</nav></div><div class="footer-bottom"><p>© 2026 RadApps · {t('Uma iniciativa de Álvaro Menezes.','An initiative by Álvaro Menezes.')}</p><p><a href="https://alvaro-menezes.com/" target="_blank" rel="noopener noreferrer">Dr. Álvaro Menezes ↗</a> &nbsp; · &nbsp; <a href="https://www.youtube.com/@alvaromenezes-rad" target="_blank" rel="noopener noreferrer" aria-label="{t('Canal de Álvaro Menezes no YouTube','Álvaro Menezes on YouTube')}">YouTube ↗</a> &nbsp; · &nbsp; <a href="{home}#inicio">{t('Voltar ao início','Back to top')} ↑</a></p></div></div></footer>
@@ -232,7 +252,7 @@ def homepage(lang):
         f'<article class="app-guide"><h3><a href="{url(slug,lang)}">{escape(APP_GUIDES[slug][lang])}</a></h3>'
         f'<p>{escape(APP_GUIDES[slug][lang+2])}</p>'
         f'<a class="text-link" href="{app_url(slug)}" target="_blank" rel="noopener noreferrer">'
-        f'{t("Abrir", "Open")} {escape(name)} <span aria-hidden="true">↗</span></a></article>'
+        f'{t("Abrir", "Open")} {escape(name)} <span aria-hidden="true">↗</span></a> · <a class="text-link" href="{url(slug,lang)}#review">{t("Avaliar","Rate")} {escape(name)}</a></article>'
         for slug,name,pt,en in APPS)
     pillars = [
         ('01',t('A prática como ponto de partida','Built around real practice'),t('A experiência do radiologista orienta a escolha dos problemas, a organização das informações e o desenho de cada ferramenta.','Radiology experience guides the problems we address, the information we organise and the design of each tool.')),
@@ -255,7 +275,7 @@ def homepage(lang):
     ]
     faq_html = ''.join(f'<details class="faq-item"><summary>{q}</summary><p>{a}</p></details>' for q,a in faqs)
     content = f'''
-<section class="hero" id="inicio"><div class="container hero-inner"><div class="hero-copy"><p class="eyebrow">{t('Desenvolvimento de aplicativos médicos','Medical application development')}</p><h1>{t('Calculadoras de<br>radiologia.','Radiology apps<br>and calculators.')}<span><em>{t('O-RADS, TI-RADS e HepFe.','Built for daily practice.')}</em></span></h1><p>{t('TI-RADS para tireoide, O-RADS para lesões anexiais, GFR para função renal, HepFe para ferro hepático e N-Lung para nódulos pulmonares. Ferramentas web desenvolvidas pelo radiologista Dr. Álvaro Menezes.','TI-RADS for thyroid nodules, O-RADS for adnexal lesions, GFR for kidney function, HepFe for liver iron and N-Lung for pulmonary nodules. Web tools developed by radiologist Dr. Álvaro Menezes.')}</p><div class="hero-actions"><a class="btn" href="#aplicativos">{t('Conheça os aplicativos','Explore the apps')} <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="#sobre">{t('Sobre a RadApps','About RadApps')} <span aria-hidden="true">↓</span></a></div></div><figure class="hero-art"><img src="/assets/brand/radapps-logo.jpg" alt="RadApps — Apps for radiologists. Built for precision." width="1408" height="1408" fetchpriority="high"><figcaption>{t('Da experiência médica à tecnologia','From medical experience to technology')}</figcaption></figure></div></section>
+<section class="hero" id="inicio"><div class="container hero-inner"><div class="hero-copy"><p class="eyebrow">{t('Desenvolvimento de aplicativos médicos','Medical application development')}</p><h1>{t('Calculadoras de<br>radiologia.','Radiology apps<br>and calculators.')}<span><em>{t('O-RADS, TI-RADS e HepFe.','Built for daily practice.')}</em></span></h1><p>{t('TI-RADS para tireoide, O-RADS para lesões anexiais, GFR para função renal, HepFe para ferro hepático e N-Lung para nódulos pulmonares. Ferramentas web desenvolvidas pelo radiologista Dr. Álvaro Menezes.','TI-RADS for thyroid nodules, O-RADS for adnexal lesions, GFR for kidney function, HepFe for liver iron and N-Lung for pulmonary nodules. Web tools developed by radiologist Dr. Álvaro Menezes.')}</p><div class="hero-actions"><a class="btn" href="#aplicativos">{t('Conheça os aplicativos','Explore the apps')} <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="#sobre">{t('Sobre a RadApps','About RadApps')} <span aria-hidden="true">↓</span></a></div></div><figure class="hero-art"><img src="/assets/brand/radapps-480.jpg" srcset="/assets/brand/radapps-480.jpg 480w, /assets/brand/radapps-960.jpg 960w" sizes="(max-width: 800px) 90vw, 450px" alt="RadApps — Apps for radiologists. Built for precision." width="960" height="960" fetchpriority="high"><figcaption>{t('Da experiência médica à tecnologia','From medical experience to technology')}</figcaption></figure></div></section>
 <div class="platform-strip"><div class="container"><span class="platform-label">{t('Um ecossistema. Diferentes possibilidades.','One ecosystem. Different possibilities.')}</span><div class="platform-names"><span>{svg('phone')} iOS</span><span>{svg('android')} Android</span><span>{svg('web')} Web</span></div></div></div>
 <section class="section section-alt" id="aplicativos"><div class="container"><div class="section-header"><p class="eyebrow">{t('Ferramentas','Tools')}</p><h2>{t('Calculadoras para a prática radiológica','Calculators for radiology practice')}</h2><p class="section-sub">{t('Os nove aplicativos são gratuitos e funcionam no navegador, sem instalação.','All nine apps are free and run in your browser without installation.')}</p></div><div class="apps-panel"><div class="apps-grid">{apps}</div></div><p class="app-note">{t('Os aplicativos abrem em alvaro-menezes.com, em uma nova aba.','Apps open on alvaro-menezes.com in a new tab.')} <a href="{url('medical',lang)}">{t('Orientações de uso','Usage guidance')} ↗</a></p><div class="app-guides">{guides}</div></div></section>
 <section class="section" id="sobre"><div class="container"><div class="split-heading"><div><p class="eyebrow">{t('Sobre a RadApps','About RadApps')}</p><h2>{t('Conhecimento médico.<br><em>Experiência digital.</em>','Medical knowledge.<br><em>Digital experience.</em>')}</h2></div><p>{t('A RadApps nasce do encontro entre radiologia e desenvolvimento de software. Nosso propósito é transformar necessidades da prática em ferramentas claras, acessíveis e úteis.','RadApps brings together radiology and software development. Our purpose is to translate practical needs into clear, accessible and useful tools.')}</p></div><div class="about-grid"><figure class="banner-image"><img src="/assets/brand/radapps-banner.jpg" alt="RadApps — Apps for radiologists. Built for precision. iOS & Android. radapps.app" width="1792" height="1008" loading="lazy"></figure><div class="about-copy"><h3>{t('Criada por um radiologista.','Created by a radiologist.')}</h3><p>{t('Uma iniciativa do <strong>Dr. Álvaro Menezes</strong>, médico radiologista, Membro Titular do Colégio Brasileiro de Radiologia, com atuação em Radiologia Geral e Musculoesquelética.','An initiative by <strong>Dr. Álvaro Menezes</strong>, a radiologist and full member of the Brazilian College of Radiology, practising general and musculoskeletal radiology.')}</p><p>{t('Desenvolvimento independente, a partir de Fortaleza, Brasil, com uma linguagem visual e experiências pensadas para profissionais em diferentes lugares.','Independent development based in Fortaleza, Brazil, with a visual language and experiences designed for professionals across borders.')}</p><a class="text-link" href="https://alvaro-menezes.com/" target="_blank" rel="noopener noreferrer">{t('Conheça o fundador','Meet the founder')} <span aria-hidden="true">↗</span></a></div></div><div class="pillars">{pillars_html}</div></div></section>
