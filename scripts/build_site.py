@@ -10,9 +10,9 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = 'https://radapps.app'
 DATE = '2026-09-17'
-PAGE_MODIFIED = {'home': '2026-10-01', 'privacy': '2026-10-01', 'cookies': '2026-10-01'}
+PAGE_MODIFIED = {'home': '2026-10-01', 'privacy': '2026-12-23', 'cookies': '2026-12-23'}
 LEGAL_UPDATED_DEFAULT = ('Atualizado em 17 de setembro de 2026', 'Last updated September 17, 2026')
-LEGAL_UPDATED = {page: ('Atualizado em 1º de outubro de 2026', 'Last updated October 1, 2026') for page in ('privacy', 'cookies')}
+LEGAL_UPDATED = {page: ('Atualizado em 23 de dezembro de 2026', 'Last updated December 23, 2026') for page in ('privacy', 'cookies')}
 EMAIL = 'admin@alvaro-menezes.com'
 # Existing published head integrations, preserved when regenerating pages.
 HEAD_INTEGRATIONS = '''<!-- Google tag (gtag.js) -->
@@ -211,7 +211,7 @@ def shell(page, lang, content, description=None, not_found=False, faqs=None):
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="{asset('theme-init.js')}"></script><link rel="stylesheet" href="{asset('site.css')}">
 <script type="application/ld+json">{schema_text}</script><script src="{asset('site.js')}" defer></script>
-{HEAD_INTEGRATIONS}</head><body>
+{HEAD_INTEGRATIONS.partition('<!-- Google AdSense -->')[0] if not_found or (page in LEGAL_PAGES and page != 'home') else HEAD_INTEGRATIONS}</head><body>
 <a class="skip-link" href="#conteudo">{t('Pular para o conteúdo','Skip to content')}</a>
 <header class="site-header"><div class="topbar"><div class="container topbar-inner"><div class="preferences"><nav class="language-switch" aria-label="Idioma / Language"><a href="{url(page,0)}" lang="pt-BR" hreflang="pt-BR" aria-label="Português" aria-current="{str(not lang).lower()}">PT</a><a href="{url(page,1)}" lang="en" hreflang="en" aria-label="English" aria-current="{str(bool(lang)).lower()}">EN</a></nav><button class="theme-toggle" type="button" aria-label="{t('Mudar tema','Change theme')}">{svg('moon')}{svg('sun')}</button></div><span class="topbar-note">{t('RADIOLOGIA, TECNOLOGIA E PRECISÃO','RADIOLOGY, TECHNOLOGY & PRECISION')}</span></div></div>
 <nav class="navbar" aria-label="{t('Navegação principal','Main navigation')}"><div class="container nav-inner"><a class="brand" href="{home}" aria-label="{t('RadApps — início','RadApps — home')}"><img src="/assets/brand/radapps-logo.jpg" width="58" height="58" alt=""><span><span class="brand-name">Rad<span>Apps</span></span><span class="brand-caption">Apps for radiologists</span></span></a><button class="menu-toggle" aria-controls="nav-links" aria-expanded="false" type="button">Menu <span aria-hidden="true">☰</span></button><ul class="nav-links" id="nav-links">{nav}</ul></div></nav></header>
@@ -324,6 +324,11 @@ def legal_content(page,lang):
         else:
             markup = f'<p>{body}</p>'
         content += f'<section><h2>{heading}</h2>{markup}</section>'
+    if page in ('privacy', 'cookies'):
+        heading = t('Preferências de anúncios', 'Ad preferences')
+        body = t('O Google e outros fornecedores podem usar cookies, pixels, endereço IP e identificadores para medir anúncios e personalizá-los com base em visitas a este e a outros sites, quando permitido. Para desativar a personalização, use a <a href="https://myadcenter.google.com/">Minha central de anúncios</a>. Consulte também as preferências de outros fornecedores e os controles de cookies do navegador.',
+                 'Google and other vendors may use cookies, pixels, IP addresses and identifiers to measure ads and personalize them based on visits to this and other sites where permitted. Turn off personalization in <a href="https://myadcenter.google.com/">My Ad Center</a>. Check other vendors’ preferences and your browser cookie controls as well.')
+        content += f'<section><h2>{heading}</h2><p>{body}</p></section>'
     return content
 
 def legal_page(page,lang):
