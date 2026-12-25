@@ -103,18 +103,18 @@ LEGAL_DESCRIPTIONS = {
     'accessibility': ('Acessibilidade na RadApps: navegação por teclado, leitura, contraste, preferências visuais e canal para comunicar dificuldades.', 'Accessibility at RadApps: keyboard navigation, readability, contrast, display preferences and how to report access difficulties.'),
 }
 LEGAL_PAGES = tuple(PAGES)
-PAGE_MODIFIED['home'] = '2026-12-23'
+PAGE_MODIFIED['home'] = '2026-12-25'
 for slug, name, pt, en in APPS:
     PAGES[slug] = (f'apps/{slug}/', f'apps/{slug}/', *APP_GUIDES[slug][:2])
-    PAGE_MODIFIED[slug] = '2026-12-23'
+    PAGE_MODIFIED[slug] = '2026-12-25'
 
 
 def software(slug, lang):
     _,name,pt,en=next(app for app in APPS if app[0]==slug)
     target=app_url(slug)
     return {'@type':'SoftwareApplication','@id':target+'#app',
-            'name':name,'url':target,'description':en if lang else pt,
-            'applicationCategory':'MedicalApplication',
+            'name':name.rstrip('*'),'url':target,'description':en if lang else pt,
+            'applicationCategory':'HealthApplication',
             'applicationSubCategory':'Radiology' if lang else 'Radiologia',
             'operatingSystem':'Web','isAccessibleForFree':True,
             'offers':{'@type':'Offer','price':'0','priceCurrency':'BRL'},
