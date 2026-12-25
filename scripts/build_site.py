@@ -103,10 +103,10 @@ LEGAL_DESCRIPTIONS = {
     'accessibility': ('Acessibilidade na RadApps: navegação por teclado, leitura, contraste, preferências visuais e canal para comunicar dificuldades.', 'Accessibility at RadApps: keyboard navigation, readability, contrast, display preferences and how to report access difficulties.'),
 }
 LEGAL_PAGES = tuple(PAGES)
-PAGE_MODIFIED['home'] = '2026-12-23'
+PAGE_MODIFIED['home'] = '2026-12-25'
 for slug, name, pt, en in APPS:
     PAGES[slug] = (f'apps/{slug}/', f'apps/{slug}/', *APP_GUIDES[slug][:2])
-    PAGE_MODIFIED[slug] = '2026-12-23'
+    PAGE_MODIFIED[slug] = '2026-12-25'
 
 
 def software(slug, lang):
