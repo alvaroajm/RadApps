@@ -51,6 +51,22 @@ for path,p in parsed.items():
 for css in (ROOT/'assets').glob('*.css'):
     for ref in re.findall(r'url\([\'\"]?([^\)\'\"]+)',css.read_text()):
         if not (css.parent/ref).exists(): errors.append(f'{css}: missing {ref}')
+# Catalog directory aliases are navigation shortcuts, not extra indexable pages.
+for alias, home in [('apps/index.html', '/'), ('en/apps/index.html', '/en/')]:
+    path=ROOT/alias
+    destination='https://radapps.app'+home+'#aplicativos'
+    if not path.is_file():
+        errors.append(f'{alias}: catalog alias missing')
+        continue
+    markup=path.read_text()
+    if f'http-equiv="refresh" content="0; url={destination}"' not in markup:
+        errors.append(f'{alias}: catalog redirect missing')
+    if f'rel="canonical" href="https://radapps.app{home}"' not in markup:
+        errors.append(f'{alias}: wrong canonical target')
+    if f'href="{home}#aplicativos"' not in markup:
+        errors.append(f'{alias}: fallback catalog link missing')
+    if f'<loc>https://radapps.app/{alias.removesuffix("index.html")}</loc>' in (ROOT/'sitemap.xml').read_text():
+        errors.append(f'{alias}: redirect must not be in sitemap')
 if errors:
     print('\n'.join(errors)); raise SystemExit(1)
 print(f'PASS: {len(parsed)} HTML pages; structure, headings, anchors, local assets, hashes and nine app links including DemênciaRM, ASPECTS, HemoRad and Puberty Calc.')

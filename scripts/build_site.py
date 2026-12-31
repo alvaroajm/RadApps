@@ -362,12 +362,32 @@ def legal_page(page,lang):
     content = f'''<header class="legal-hero"><div class="container"><p class="eyebrow">{t('Transparência e responsabilidade','Transparency and responsibility')}</p><h1>{title(page,lang)}</h1><p>{t(*LEGAL_UPDATED.get(page, LEGAL_UPDATED_DEFAULT))} · radapps.app</p></div></header><div class="container legal-layout"><nav class="legal-nav" aria-label="{t('Páginas legais','Legal pages')}">{nav}<a href="{url('home',lang)}">← {t('Voltar para a RadApps','Back to RadApps')}</a></nav><article class="prose">{legal_content(page,lang)}</article></div>'''
     return shell(page,lang,content,LEGAL_DESCRIPTIONS[page][lang])
 
+def catalog_redirect(lang):
+    home = url('home', lang)
+    target = home + '#aplicativos'
+    locale = 'en' if lang else 'pt-BR'
+    heading = 'Radiology app catalogue' if lang else 'Catálogo de aplicativos de radiologia'
+    message = 'Open the catalogue' if lang else 'Abrir o catálogo'
+    return f'''<!doctype html>
+<html lang="{locale}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{heading} | RadApps</title>
+<link rel="canonical" href="{DOMAIN}{home}">
+<meta http-equiv="refresh" content="0; url={DOMAIN}{target}">
+</head><body><main><h1>{heading}</h1><p><a href="{target}">{message} ↗</a></p></main></body></html>
+'''
+
 def main():
     for lang in (0,1):
         for page in PAGES:
             path = ROOT / url(page,lang).lstrip('/') / 'index.html'
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_text(homepage(lang) if page=='home' else legal_page(page,lang) if page in LEGAL_PAGES else app_page(page,lang))
+    # Catalog aliases resolve to the same-language homepage section; omit from sitemap.
+    for lang in (0,1):
+        alias = ROOT / url('home',lang).lstrip('/') / 'apps' / 'index.html'
+        alias.parent.mkdir(parents=True,exist_ok=True)
+        alias.write_text(catalog_redirect(lang))
     missing = '<section class="container not-found"><p class="eyebrow">404</p><h1>Página não encontrada.<br><em>Page not found.</em></h1><p>O endereço pode ter mudado. / The address may have changed.</p><a class="btn" href="/">Voltar à RadApps / Back to RadApps ↗</a></section>'
     (ROOT/'404.html').write_text(shell('home',0,missing,not_found=True))
     locations = [DOMAIN + url(page,lang) for page in PAGES for lang in (0,1)]
@@ -378,7 +398,7 @@ def main():
             entries.append(f'  <url><loc>{DOMAIN}{url(page,lang)}</loc><lastmod>{PAGE_MODIFIED.get(page, DATE)}</lastmod>{alternates}</url>')
     (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+'\n'.join(entries)+'\n</urlset>\n')
     (ROOT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /scripts/\nDisallow: /docs/\nSitemap: {DOMAIN}/sitemap.xml\n')
-    print(f'Built {len(locations)} pages + 404. Assets versioned with SHA-256.')
+    print(f'Built {len(locations)} pages + two catalog redirects + 404. Assets versioned with SHA-256.')
 
 if __name__ == '__main__':
     main()
